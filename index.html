@@ -48,7 +48,7 @@ button{font:inherit;color:#fff;cursor:pointer;-webkit-user-select:none;user-sele
 .tag.locked .sign{border-color:#cfd5dc;color:#eef2f6;background:#4b5563}.chip.buy{background:#6b7280;color:#fff;border:2px solid #fff8;box-shadow:none}.chip.buy.can{background:#1fa855;animation:nudge 1.6s ease-in-out infinite}
 #citylist{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:16px}#citylist .tag{position:static}
 #hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#122653cc;border-radius:12px;padding:3px 10px;font-size:12px;pointer-events:none;white-space:nowrap}
-#app{padding-top:env(safe-area-inset-top);box-sizing:border-box}#dock{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
+#app{position:fixed;top:0;bottom:0;left:0;right:0;height:auto!important;padding-top:env(safe-area-inset-top);box-sizing:border-box}#dock{padding-bottom:calc(6px + env(safe-area-inset-bottom))!important}#battle{padding-top:env(safe-area-inset-top)}#replies{padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}#ad{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))!important}#sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
@@ -480,7 +480,7 @@ function draw(){
  badge("dwire",s.cash>=WIRE?"!":0);badge("dgoals",claimable());badge("dteam",s.floors.filter(f=>f.mood<50).length);badge("dshop",left>0?0:"!");badge("dmail",0);
  $("dgoals").querySelector("small").textContent=activeGoals().length?claimable()?"Claim!":"3 active":"All done";
  const sb=$("sboost");sb.classList.toggle("on",left>0);sb.querySelector("small").textContent=left>0?tleft:s.noAds?"Free":"▶ Ad";
- const al=$("alerts").firstChild;sb.style.top=($("hud").offsetHeight+$("hud2").offsetHeight+(al.offsetHeight?al.offsetHeight+8:0)+8)+"px";
+ const al=$("alerts").firstChild;sb.style.top=($("hud").offsetTop+$("hud").offsetHeight+$("hud2").offsetHeight+(al.offsetHeight?al.offsetHeight+8:0)+8)+"px";
  $("offline").textContent=!ps?"Away: $0 · hire manager":!s.wire?"Away: $0 · set up wire":"Away: "+fmt(ps*1800)+"/hr";
  {const B=bsel===null?null:BLD[bsel];$("firm").children[0].textContent=B?"Floor":"Firms";$("firm").children[1].textContent=B?(sel===null?Math.min(n,B.b)-B.a:sel-B.a+1)+" / "+(B.b-B.a):owned()+" / "+BLD.length;$("firm").classList.toggle("ready",!B&&n<100&&isFirmStart(n)&&s.cash>=nextCost())}
  if(bsel===null&&sel===null)drawCity();else{const B=BLD[bsel];$("roof").textContent=B.name+" · "+(B.b-B.a)+" floors"}
